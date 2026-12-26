@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kamar 3D - Tugas 3 Komputer Grafik</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="view">
+  <div id="info">Klik = pilih · Seret benda = geser · Klik 2x = interaksi · Seret latar = putar · Scroll/cubit = zoom</div>
+  <div id="error" hidden></div>
+</main>
+
+<aside id="panel">
+  <h1>Kamar 3D</h1>
+
+  <details open>
+    <summary>Kamera &amp; Proyeksi</summary>
+    <div class="row">
+      <button id="viewFront">Tampak Depan</button>
+      <button id="viewTop">Tampak Atas</button>
+      <button id="viewFree">Bebas</button>
+    </div>
+    <div class="row"><button id="projection">Proyeksi: Perspektif</button></div>
+  </details>
+
+  <details open>
+    <summary>Transformasi Benda</summary>
+    <label>Benda <select id="objectSelect"></select></label>
+    <div class="grid">
+      <span>Posisi</span>
+      <div>
+        <button data-move="x,-1">X−</button><button data-move="x,1">X+</button>
+        <button data-move="y,-1">Y−</button><button data-move="y,1">Y+</button>
+        <button data-move="z,-1">Z−</button><button data-move="z,1">Z+</button>
+      </div>
+      <span>Rotasi</span>
+      <div>
+        <button data-rotate="x">X</button><button data-rotate="y">Y</button><button data-rotate="z">Z</button>
+        <button data-rotate="-y">Y balik</button>
+      </div>
+      <span>Skala</span>
+      <div><button data-scale="0.9">Kecilkan</button><button data-scale="1.1">Besarkan</button></div>
+    </div>
+    <div class="row">
+      <button id="interact">Interaksi</button>
+      <button id="resetOne">Reset benda</button>
+      <button id="resetAll">Reset semua</button>
+    </div>
+    <p id="readout"></p>
+  </details>
+
+  <details open>
+    <summary>Pencahayaan</summary>
+    <div class="row"><button id="dayNight">Mode Malam</button></div>
+    <label>Intensitas matahari/bulan <input id="sunIntensity" type="range" min="0" max="2" step="0.05"></label>
+    <label>Warna matahari/bulan <input id="sunColor" type="color"></label>
+    <label>Intensitas lampu <input id="lampIntensity" type="range" min="0" max="8" step="0.05"></label>
+    <label>Warna lampu <input id="lampColor" type="color"></label>
+  </details>
+
+  <details>
+    <summary>Tampilan &amp; Tekstur</summary>
+    <label>Shading
+      <select id="shading">
+        <option value="asli">Asli (PBR)</option>
+        <option value="phong">Phong (halus, mengkilap)</option>
+        <option value="gouraud">Lambert (halus, doff)</option>
+        <option value="flat">Flat (per bidang)</option>
+      </select>
+    </label>
+    <label class="check"><input id="wireframe" type="checkbox"> Wireframe</label>
+    <label class="check"><input id="shadows" type="checkbox" checked> Bayangan</label>
+    <label>Warna lantai <input id="wLantai" type="color" value="#ffffff"></label>
+    <label>Warna dinding <input id="wDinding" type="color" value="#e8e2d0"></label>
+    <label>Warna sprei <input id="wSprei" type="color" value="#3a6ea5"></label>
+    <label>Coba foto lain (pratinjau) <input id="photo" type="file" accept="image/*"></label>
+  </details>
+</aside>
+
+<script type="importmap">
+{"imports":{"three":"./lib/three.module.js",
+"three/addons/":"./lib/addons/"}}
+</script>
+<script type="module" src="js/main.js?v=6"></script>
+</body>
+</html>
